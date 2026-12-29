@@ -25,4 +25,5 @@ Then type `/spinup` in a new Claude Code session.
 ## Files
 
 - `SKILL.md` - the skill steps and rules.
-- `templates/` - the memory doc templates, the worker brief and the board patch script.
+- `templates/` - the memory doc templates, the worker brief, the optional build and device
+  rules, the board patch script and the commit script for workers.

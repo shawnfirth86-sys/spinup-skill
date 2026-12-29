@@ -1,4 +1,4 @@
-- [Mandate Charter](MANDATE_CHARTER.md) — law: {{OWNER}}'s mandate verbatim, role, never-list, denial registry, standing rules verbatim, workflow, housekeeping cadence
+- [Mandate Charter](MANDATE_CHARTER.md) — law: {{OWNER}}'s mandate verbatim, role, never-list, approvals, denial registry, standing rules verbatim, workflow, housekeeping cadence
 - [Work Board](WORK_BOARD.md) — live state: current HEAD/build/fleet, open items, parked calls, archive pointers; planner-owned, workers never write
-- [Orientation](ORIENTATION.md) — operations: who's who, worker rules (briefs copy from here), owner communication (ASD-STE100), memory protocol, build/device guards, reporting laws
+- [Orientation](ORIENTATION.md) — operations: who's who, owner communication (ASD-STE100), memory protocol, build/device guards, reporting laws
 - [Archive](docs/archive/INDEX.md) — everything retired; the INDEX is the census; read a row only when a live doc points there; never a work item

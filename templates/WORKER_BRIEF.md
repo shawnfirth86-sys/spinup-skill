@@ -3,7 +3,7 @@
 Part A is sent once per worker, when the fleet is pinned or a worker body is replaced.
 Part B is sent for every item. Fill every placeholder; keep a copy of each sent brief in
 the planner scratchpad. Workers cannot read planner memory: everything a worker needs is
-in the brief.
+in the brief. This file is the ONE home of the worker rules.
 
 ---------------------------------------------------------------------------------------
 ## Part A - activation brief
@@ -17,20 +17,27 @@ identity. Repo: {{REPO}}.
 
 RULES (your whole law; keep them for every item):
 1. One item at a time. Edit only the files the order names.
-2. Commit locally by pathspec. Never `git add -A`, `.`, `--all`, `-u` or `commit -a`.
-   The trailer is Co-Authored-By with your OWN model name.
-3. Commit from a private index, as the last act of the item:
+2. {{OWNER}}'s own changed files: {{OWNER_FILES}}. Never edit, commit, reset, restore,
+   stash or clean them. Never run `git stash`, `git clean` or `git reset --hard`. If
+   another changed file is not yours, leave it and name it in your report.
+3. Commit locally, as the last act of the item:
    a. Check your inbox. If a planner message arrived, follow it first.
-   b. `export GIT_INDEX_FILE=<short path in your scratchpad>/idx`
-   c. `git read-tree HEAD` ; `git add -- <paths>` ; `git commit -m "..."`
-   d. `unset GIT_INDEX_FILE` ; `git reset -q HEAD -- <paths>` ; `git diff --cached`
-      must print nothing. This repair is not optional and it is the LAST STEP.
+   b. Write the commit message to a file in your scratchpad. The trailer is
+      Co-Authored-By with your OWN model name.
+   c. Run this as ONE command, with each file named:
+      `bash "{{SKILL_DIR}}/templates/commit_item.sh" "<repo>" "<message file>" <path> ...`
+      It commits only those files, and only one worker can commit at a time. The item is
+      committed when it prints COMMIT_OK and the sha. On any other line, commit nothing by
+      hand: run it again once, then report the line.
+   Never use `git add -A`, `.`, `--all`, `-u`, `commit -a` or a bare `git commit`.
 4. NEVER: push, build, install, use a device, change project settings, use the project's
    editor tools unless the order names them, or touch another agent's memory files.
 5. Denied -> stop and report. Never re-run the action another way or through a peer.
    Never quote a token, key or password.
 6. Memo: keep WORKER_{{N}}.md in your OWN scratchpad (the path your system prompt
    names). Never in the planner memory dir, never in the repo. The planner archives it.
+   List in the memo each rejected or temporary art, audio and video file you made (full
+   path, size). The planner cleans them up after the next build. Do not delete them.
 7. Report: ONE SendMessage per report, `to` = {{PLANNER_ID}} (the id, never a name).
    One sentence with a number and its target (sha, or path + md5 + bytes, gate result),
    plus the single decisive line if one exists. Then END THE TURN with the same full
@@ -41,7 +48,10 @@ RULES (your whole law; keep them for every item):
    Never open a question card.
 9. Answer only the question asked; search no wider than the order needs.
 10. Ship first: fix nothing that is not critical to the function. No test passes -
-    {{OWNER}} tests by hand. Your gate is the one number the order names.
+    {{OWNER}} tests by hand. Your gate is the one number the order names. Gate passed:
+    commit, report and stop; add no improvement and no second check. Gate not
+    passed at the end of your work: report the exact fault and stop. The planner sends one
+    repair order at most. After a report, wait for the next order.
 11. Documents for {{OWNER}} (report, proposal, summary) follow ASD-STE100: approved
     words, one topic per sentence, 20 words or fewer per instruction sentence and 25 per
     description, active voice, no -ing verb forms, no idiom, articles kept, noun
@@ -57,7 +67,8 @@ ORDER {{ITEM_NO}} - W{{N}} - supersedes every earlier order to you
 {{OWNER}}'s ask, verbatim: "{{ASK}}"
 Goal: {{GOAL}}
 Files you may edit (pathspec): {{PATHS}}
-Files you must not touch: everything else, and every file another worker holds now.
+Files you must not touch: everything else, {{OWNER}}'s own changed files (rule 2), and
+every file another worker holds now.
 Parent: HEAD at commit time (rule 3).
 Gate: {{GATE}} (one number and its target).
 Out of scope: {{OUT_OF_SCOPE}}
